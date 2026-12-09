@@ -25,6 +25,36 @@ async function appel(chemin, options = {}) {
   return traiterReponse(reponse);
 }
 
+function construireFiltres(localId, priorite, statut, du, au) {
+  const params = [];
+
+  if (localId) {
+    params.push(`localId=${localId}`);
+  }
+
+  if (priorite) {
+    params.push(`priorite=${priorite}`);
+  }
+
+  if (statut) {
+    params.push(`statut=${statut}`);
+  }
+
+  if (du) {
+    params.push(`du=${du}`);
+  }
+
+  if (au) {
+    params.push(`au=${au}`);
+  }
+
+  if (params.length === 0) {
+    return '';
+  }
+
+  return `?${params.join('&')}`;
+}
+
 export const api = {
   // Locaux
   listerLocaux: () => appel('/locaux'),
@@ -35,34 +65,18 @@ export const api = {
   trouverPoste: (id) => appel(`/postes/${id}`),
 
   // Incidents
-  listerIncidents: (localId, priorite, statut, du, au) => {
-    const params = [];
+  listerIncidents: (localId, priorite, statut, du, au) =>
+    appel(`/incidents${construireFiltres(localId, priorite, statut, du, au)}`),
+  
+  exporterCsv: async (localId, priorite, statut, du, au) => {
+    const filtres = construireFiltres(localId, priorite, statut, du, au);
+    const reponse = await fetch(`${BASE_URL}/incidents/export${filtres}`);
 
-    if (localId) {
-      params.push(`localId=${localId}`);
+    if (!reponse.ok) {
+      throw new Error("Erreur lors de l'export CSV");
     }
 
-    if (priorite) {
-      params.push(`priorite=${priorite}`);
-    }
-
-    if (statut) {
-      params.push(`statut=${statut}`);
-    }
-
-    if (du) {
-      params.push(`du=${du}`);
-    }
-
-    if (au) {
-      params.push(`au=${au}`);
-    }
-
-    if (params.length === 0) {
-      return appel('/incidents');
-    }
-
-    return appel(`/incidents?${params.join('&')}`);
+    return reponse.blob();
   },
   trouverIncident: (id) => appel(`/incidents/${id}`),
   creerIncident: (donnees) =>
