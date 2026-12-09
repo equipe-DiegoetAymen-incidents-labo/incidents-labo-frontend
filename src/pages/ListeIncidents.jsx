@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
@@ -8,22 +8,27 @@ export default function ListeIncidents() {
   const [erreur, setErreur] = useState(null);
   const [filtreStatut, setFiltreStatut] = useState('TOUS');
   const [filtrePriorite, setFiltrePriorite] = useState('TOUTES');
+  const [filtreDu, setFiltreDu] = useState('');
+  const [filtreAu, setFiltreAu] = useState('');
+  const [locaux, setLocaux] = useState([]);
+  const [filtreLocal, setFiltreLocal] = useState('');
 
   useEffect(() => {
     api
-      .listerIncidents()
-      .then(setIncidents)
+      .listerLocaux()
+      .then(setLocaux)
       .catch((e) => setErreur(e.message));
   }, []);
 
-  const incidentsFiltres = useMemo(() => {
-    if (!incidents) return [];
-    return incidents.filter((incident) => {
-      const okStatut = filtreStatut === 'TOUS' || incident.statut === filtreStatut;
-      const okPriorite = filtrePriorite === 'TOUTES' || incident.priorite === filtrePriorite;
-      return okStatut && okPriorite;
-    });
-  }, [incidents, filtreStatut, filtrePriorite]);
+  useEffect(() => {
+    const priorite = filtrePriorite === 'TOUTES' ? null : filtrePriorite;
+    const statut = filtreStatut === 'TOUS' ? null : filtreStatut;
+
+    api
+      .listerIncidents(filtreLocal, priorite, statut, filtreDu, filtreAu)
+      .then(setIncidents)
+      .catch((e) => setErreur(e.message));
+  }, [filtreLocal, filtrePriorite, filtreStatut, filtreDu, filtreAu]);
 
   if (erreur) return <MessageErreur message={erreur} />;
   if (!incidents) return <Chargement />;
@@ -38,6 +43,18 @@ export default function ListeIncidents() {
       </div>
 
       <div className="barre-filtres">
+
+        <label>
+          Local
+          <select value={filtreLocal} onChange={(e) => setFiltreLocal(e.target.value)}>
+            <option value="">Tous les locaux</option>
+            {locaux.map((local) => (
+              <option key={local.id} value={local.id}>
+                {local.nom}
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           Statut
           <select value={filtreStatut} onChange={(e) => setFiltreStatut(e.target.value)}>
@@ -58,14 +75,32 @@ export default function ListeIncidents() {
             <option value="BASSE">Basse</option>
           </select>
         </label>
+
+        <label>
+          Du
+          <input
+            type="date"
+            value={filtreDu}
+            onChange={(e) => setFiltreDu(e.target.value)}
+          />
+        </label>
+
+        <label>
+          Au
+          <input
+            type="date"
+            value={filtreAu}
+            onChange={(e) => setFiltreAu(e.target.value)}
+          />
+        </label>
       </div>
 
-      {incidentsFiltres.length === 0 && (
+      {incidents.length === 0 && (
         <p className="etat-info">Aucun incident ne correspond aux filtres sélectionnés.</p>
       )}
 
       <ul className="liste-cartes">
-        {incidentsFiltres.map((incident) => (
+        {incidents.map((incident) => (
           <li key={incident.id} className="carte">
             <Link to={`/incidents/${incident.id}`}>
               <h2>{incident.description}</h2>
