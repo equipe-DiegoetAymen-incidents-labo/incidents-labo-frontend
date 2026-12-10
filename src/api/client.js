@@ -35,7 +35,35 @@ export const api = {
   trouverPoste: (id) => appel(`/postes/${id}`),
 
   // Incidents
-  listerIncidents: () => appel('/incidents'),
+  listerIncidents: (localId, priorite, statut, du, au) => {
+    const params = [];
+
+    if (localId) {
+      params.push(`localId=${localId}`);
+    }
+
+    if (priorite) {
+      params.push(`priorite=${priorite}`);
+    }
+
+    if (statut) {
+      params.push(`statut=${statut}`);
+    }
+
+    if (du) {
+      params.push(`du=${du}`);
+    }
+
+    if (au) {
+      params.push(`au=${au}`);
+    }
+
+    if (params.length === 0) {
+      return appel('/incidents');
+    }
+
+    return appel(`/incidents?${params.join('&')}`);
+  },
   trouverIncident: (id) => appel(`/incidents/${id}`),
   creerIncident: (donnees) =>
     appel('/incidents', { method: 'POST', body: JSON.stringify(donnees) }),
