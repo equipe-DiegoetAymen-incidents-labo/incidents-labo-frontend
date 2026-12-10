@@ -51,5 +51,6 @@ palette) — voir `ENONCE_PROJET.md` pour les exigences précises.
 
 ## État du build
 
-<!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
-![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
+[![Frontend CI](https://github.com/equipe-DiegoetAymen-incidents-labo/incidents-labo-frontend/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/equipe-DiegoetAymen-incidents-labo/incidents-labo-frontend/actions/workflows/ci.yml)
+
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=equipe-DiegoetAymen-incidents-labo_incidents-labo-frontend&metric=alert_status&token=59538be0bceb8a0717309b63f73190371deb0fbb)](https://sonarcloud.io/summary/new_code?id=equipe-DiegoetAymen-incidents-labo_incidents-labo-frontend)

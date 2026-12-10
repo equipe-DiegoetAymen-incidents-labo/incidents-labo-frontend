@@ -43,7 +43,6 @@ export default function ListeIncidents() {
       </div>
 
       <div className="barre-filtres">
-
         <label>
           Local
           <select value={filtreLocal} onChange={(e) => setFiltreLocal(e.target.value)}>
@@ -55,6 +54,7 @@ export default function ListeIncidents() {
             ))}
           </select>
         </label>
+
         <label>
           Statut
           <select value={filtreStatut} onChange={(e) => setFiltreStatut(e.target.value)}>
@@ -66,6 +66,7 @@ export default function ListeIncidents() {
             <option value="FERME">Fermé</option>
           </select>
         </label>
+
         <label>
           Priorité
           <select value={filtrePriorite} onChange={(e) => setFiltrePriorite(e.target.value)}>
@@ -95,21 +96,38 @@ export default function ListeIncidents() {
         </label>
       </div>
 
+      <p className="sous-titre">
+        Nombre d'incidents : {incidents.length}
+      </p>
+
       {incidents.length === 0 && (
-        <p className="etat-info">Aucun incident ne correspond aux filtres sélectionnés.</p>
+        <p className="etat-vide">
+          Aucun incident ne correspond aux filtres sélectionnés.
+        </p>
       )}
 
-      <ul className="liste-cartes">
+      <ul className="liste-incidents">
         {incidents.map((incident) => (
-          <li key={incident.id} className="carte">
+          <li key={incident.id} className="carte carte-incident">
             <Link to={`/incidents/${incident.id}`}>
+              <div className="incident-entete">
+                <span className="incident-numero">
+                  Incident #{incident.id}
+                </span>
+                <span className="badge">{incident.statut}</span>
+              </div>
+
               <h2>{incident.description}</h2>
-              <p>
+
+              <div className="incident-infos">
                 <span className={`badge badge--priorite-${incident.priorite?.toLowerCase()}`}>
                   {incident.priorite}
-                </span>{' '}
-                <span className="badge">{incident.statut}</span>
-              </p>
+                </span>
+
+                <span className="incident-lien">
+                  Consulter les détails
+                </span>
+              </div>
             </Link>
           </li>
         ))}
