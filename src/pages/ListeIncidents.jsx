@@ -30,6 +30,25 @@ export default function ListeIncidents() {
       .catch((e) => setErreur(e.message));
   }, [filtreLocal, filtrePriorite, filtreStatut, filtreDu, filtreAu]);
 
+  async function exporterCsv() {
+    const priorite = filtrePriorite === 'TOUTES' ? null : filtrePriorite;
+    const statut = filtreStatut === 'TOUS' ? null : filtreStatut;
+
+    try {
+      const fichier = await api.exporterCsv(filtreLocal, priorite, statut, filtreDu, filtreAu);
+
+      const url = URL.createObjectURL(fichier);
+      const lien = document.createElement('a');
+
+      lien.href = url;
+      lien.download = 'incidents.csv';
+      lien.click();
+
+    } catch (e) {
+      setErreur(e.message);
+    }
+  }
+
   if (erreur) return <MessageErreur message={erreur} />;
   if (!incidents) return <Chargement />;
 
@@ -37,6 +56,11 @@ export default function ListeIncidents() {
     <section>
       <div className="entete-page">
         <h1>Incidents</h1>
+
+        <button className="bouton" onClick={exporterCsv}>
+          Exporter en CSV
+        </button>
+
         <Link className="bouton bouton--principal" to="/incidents/nouveau">
           + Signaler un incident
         </Link>
