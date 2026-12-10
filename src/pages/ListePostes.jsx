@@ -22,22 +22,33 @@ export default function ListePostes() {
   if (!postes || !local) return <Chargement />;
 
   return (
-    <section>
-      <Link to="/" className="lien-retour">
-        ← Retour aux locaux
-      </Link>
-      <h1>Postes — {local.nom}</h1>
-      {postes.length === 0 && <p className="etat-info">Aucun poste enregistré pour ce local.</p>}
-      <ul className="liste-cartes">
-        {postes.map((poste) => (
-          <li key={poste.id} className="carte">
-            <h2>Poste {poste.numero}</h2>
-            <p className={`badge badge--${poste.etat === 'HORS_SERVICE' ? 'danger' : 'succes'}`}>
-              {poste.etat}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  <section>
+    <Link to="/" className="lien-retour">
+      ← Retour aux locaux
+    </Link>
+
+    <h1>Postes informatiques — {local.nom}</h1>
+    <p className="sous-titre">
+      Nombre de postes : {postes.length}
+    </p>
+
+    {postes.length === 0 && (
+      <p className="etat-vide">
+        Aucun poste enregistré pour ce local.
+      </p>
+    )}
+
+    <ul className="liste-cartes">
+      {postes.map((poste) => (
+        <li key={poste.id} className="carte carte-poste">
+          <h2>{poste.numero}</h2>
+          <p>État du poste</p>
+          <span className={`badge badge--${poste.etat === 'HORS_SERVICE' ? 'danger' : 'succes'}`}>
+            {poste.etat === 'HORS_SERVICE' ? 'Hors service' : 'Fonctionnel'}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 }
