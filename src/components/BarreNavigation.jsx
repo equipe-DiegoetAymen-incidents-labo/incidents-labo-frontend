@@ -2,18 +2,30 @@ import { NavLink } from 'react-router-dom';
 
 export default function BarreNavigation() {
   return (
-    <header className="barre-navigation">
+    <aside className="barre-navigation">
       <div className="barre-navigation__marque">
-        <span className="barre-navigation__logo" aria-hidden="true">🖥️</span>
-        <span>Suivi des incidents — Labos informatiques</span>
+        <img src="/favicon.svg" alt="Logo LabDesk" className="barre-navigation__logo" />
+        <div>
+          <h2>LabDesk</h2>
+          <p>Soutien informatique</p>
+        </div>
       </div>
+
       <nav>
         <NavLink to="/" end>
           Locaux
         </NavLink>
-        <NavLink to="/incidents">Incidents</NavLink>
-        <NavLink to="/incidents/nouveau">Signaler un incident</NavLink>
+        <NavLink to="/incidents" end>
+          Incidents
+        </NavLink>
+        <NavLink to="/incidents/nouveau">
+          Signaler un incident
+        </NavLink>
       </nav>
-    </header>
+
+      <div className="barre-navigation__pied">
+        Cégep Marie-Victorin
+      </div>
+    </aside>
   );
 }
