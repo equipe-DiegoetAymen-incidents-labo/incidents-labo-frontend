@@ -18,19 +18,27 @@ export default function ListeLocaux() {
   if (!locaux) return <Chargement />;
 
   return (
-    <section>
-      <h1>Locaux</h1>
-      <p className="sous-titre">Sélectionnez un local pour consulter ses postes informatiques.</p>
-      <ul className="liste-cartes">
-        {locaux.map((local) => (
-          <li key={local.id} className="carte">
-            <Link to={`/locaux/${local.id}/postes`}>
-              <h2>{local.nom}</h2>
-              <p>{local.batiment}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  <section>
+    <h1>Locaux informatiques</h1>
+    <p className="sous-titre">
+      Consultez les locaux et leurs postes informatiques.
+    </p>
+
+    {locaux.length === 0 && (
+      <p className="etat-vide">Aucun local disponible.</p>
+    )}
+
+    <ul className="liste-cartes">
+      {locaux.map((local) => (
+        <li key={local.id} className="carte carte-local">
+          <Link to={`/locaux/${local.id}/postes`}>
+            <h2>{local.nom}</h2>
+            <p>Bâtiment : {local.batiment}</p>
+            <span className="carte-lien">Consulter les postes</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 }
