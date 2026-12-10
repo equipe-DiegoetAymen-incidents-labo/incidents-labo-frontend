@@ -1,0 +1,6 @@
+apiVersion: v2
+name: incidents-labo-frontend
+description: Chart Helm pour déployer le frontend incidents-labo (React servi par nginx) sur Kubernetes
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { api } from "../api/client";
-import Chargement, { MessageErreur } from "../components/EtatsAffichage";
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { api } from '../api/client';
+import Chargement, { MessageErreur } from '../components/EtatsAffichage';
+import HistoriqueStatuts from '../components/HistoriqueStatuts';
 
 const STATUTS = ["OUVERT", "ASSIGNE", "EN_COURS", "RESOLU", "FERME"];
 
@@ -136,6 +137,8 @@ export default function DetailIncident() {
           Ajouter le commentaire
         </button>
       </form>
+      <HistoriqueStatuts incidentId={incident.id} statut={incident.statut} />
+      
     </section>
   );
 }
